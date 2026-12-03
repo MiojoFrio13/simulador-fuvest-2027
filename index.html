@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5fb">
+  <meta name="description" content="Simule sua nota final da FUVEST 2027 ou planeje suas notas na 2ª fase.">
+  <title>Simulador FUVEST 2027</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Simulador <strong>FUVEST</strong></span>
+      <a class="source" href="https://fuvest.br/arquivos/vestibular/fuvest2027-resolucao-DOE.pdf" target="_blank" rel="noopener">Edital oficial</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <span class="edition">VESTIBULAR USP 2027</span>
+      <h1 id="title">Calcule sua nota <em>FUVEST.</em></h1>
+      <p>Insira os acertos e as notas do simulado para ver sua pontuação na escala oficial de 0 a 1.000.</p>
+    </section>
+    <div class="workspace">
+      <section class="card inputs" aria-labelledby="scores-title">
+        <div class="card-heading">
+          <h2 id="scores-title">Suas notas</h2>
+          <button type="button" class="example" id="example">Usar exemplo</button>
+        </div>
+        <div class="modes" role="group" aria-label="Tipo de cálculo">
+          <button type="button" data-mode="final" aria-pressed="true">Nota final</button>
+          <button type="button" data-mode="goal" aria-pressed="false">Planejar meta</button>
+        </div>
+        <div class="modes goal-modes" id="goal-modes" role="group" aria-label="Dias que você quer estimar" hidden>
+          <button type="button" data-goal="one" aria-pressed="false">Só dia 1</button>
+          <button type="button" data-goal="two" aria-pressed="true">Só dia 2</button>
+          <button type="button" data-goal="both" aria-pressed="false">Dois dias</button>
+        </div>
+        <form id="scores" autocomplete="off" novalidate>
+          <div class="phase">
+            <h3><span class="dot one"></span>1ª fase</h3>
+            <div class="field"><label for="first">Acertos</label><div class="entry"><input id="first" name="first" inputmode="numeric" placeholder="Ex. 56" aria-describedby="first-max" required><span id="first-max">/ 80</span></div></div>
+          </div>
+          <div class="phase" id="one-phase">
+            <h3><span class="dot two"></span>2ª fase · Dia 1</h3>
+            <div class="pair">
+              <div class="field"><label for="port">Português</label><div class="entry"><input id="port" name="port" inputmode="decimal" placeholder="Ex. 34" aria-describedby="port-max" required><span id="port-max">/ 50</span></div></div>
+              <div class="field"><label for="essay">Redação</label><div class="entry"><input id="essay" name="essay" inputmode="decimal" placeholder="Ex. 31" aria-describedby="essay-max" required><span id="essay-max">/ 50</span></div></div>
+            </div>
+          </div>
+          <div class="phase last-phase" id="two-phase">
+            <h3><span class="dot three"></span>2ª fase · Dia 2</h3>
+            <div class="field" id="day-field"><label for="day">Disciplinas específicas</label><div class="entry"><input id="day" name="day" inputmode="decimal" placeholder="Ex. 42" aria-describedby="day-max conversion" required><span id="day-max">/ 60</span></div>
+            <p id="conversion" class="hint">Convertido automaticamente para a escala de 0 a 100.</p></div>
+          </div>
+          <div class="phase last-phase" id="goal-field" hidden>
+            <div class="field"><label for="target">Nota final desejada</label><div class="entry"><input id="target" name="target" inputmode="decimal" placeholder="Ex. 700" aria-describedby="target-max" required disabled><span id="target-max">/ 1.000</span></div></div>
+          </div>
+          <div class="priority" id="priority" hidden>
+            <label for="share">Como distribuir a meta entre os dias?</label>
+            <div class="priority-labels" aria-hidden="true">
+              <span class="priority-day priority-day-one">Dia 1 <strong id="share-one">50%</strong></span>
+              <span class="priority-day priority-day-two">Dia 2 <strong id="share-two">50%</strong></span>
+            </div>
+            <input type="range" id="share" name="share" min="0" max="100" step="1" value="50" aria-valuetext="Dia 1: 50%, Dia 2: 50%" aria-describedby="share-hint" disabled>
+            <p id="share-hint" class="hint">A barra divide os pontos que faltam na escala de 0 a 100. Se um dia atingir o limite, o outro cobre a diferença.</p>
+          </div>
+          <p id="error" class="error" role="alert" hidden></p>
+          <div class="actions"><button id="calculate" class="primary" type="submit">Calcular nota final</button><button id="clear" class="clear" type="button">Limpar</button></div>
+        </form>
+      </section>
+      <section class="result" id="result" aria-labelledby="result-title">
+        <div class="result-top">
+          <h2 id="result-title">Nota final estimada</h2>
+          <div class="score" id="single-score"><strong id="value">—</strong><span id="maximum">/ 1.000</span></div>
+          <div class="dual-score" id="dual-score" hidden>
+            <div><span class="dual-label">Dia 1</span><div class="score"><strong id="value-one">—</strong><span>/ 100</span></div></div>
+            <div><span class="dual-label">Dia 2</span><div class="score"><strong id="value-two">—</strong><span>/ 60</span></div></div>
+          </div>
+          <p id="caption">Preencha suas notas para calcular.</p>
+        </div>
+        <div class="breakdown">
+          <h3>Notas na escala de 0 a 100</h3>
+          <div class="component"><span>1ª fase</span><b id="n-first">—</b><div class="track"><span id="bar-first"></span></div></div>
+          <div class="component"><span id="one-label">2ª fase · Dia 1</span><b id="n-one">—</b><div class="track"><span id="bar-one"></span></div></div>
+          <div class="component"><span id="day-label">2ª fase · Dia 2</span><b id="n-two">—</b><div class="track"><span id="bar-two"></span></div></div>
+        </div>
+        <p id="notice" class="notice" hidden></p>
+        <p id="announcement" class="sr-only" role="status"></p>
+      </section>
+    </div>
+    <details class="formula">
+      <summary>Como a nota é calculada?</summary>
+      <div class="details-body">
+        <p><strong>1ª fase</strong> = acertos × 100 ÷ 80</p>
+        <p><strong>Dia 1</strong> = Português + Redação</p>
+        <p><strong>Dia 2</strong> = nota do simulado × 100 ÷ 60</p>
+        <p><strong>Nota final</strong> = (1ª fase + dia 1 + dia 2) ÷ 3 × 10, com arredondamento a duas casas decimais.</p>
+        <p>O simulador segue os pesos das carreiras sem prova adicional de Competências Específicas, como Economia. A convocação para a 2ª fase depende da nota de corte da carreira e da modalidade.</p>
+      </div>
+    </details>
+  </main>
+  <footer class="wrap footer"><span>Simulador independente · FUVEST 2027</span><a href="https://fuvest.br/arquivos/vestibular/fuvest2027-resolucao-DOE.pdf" target="_blank" rel="noopener">Fonte do cálculo · Arts. 11 a 15</a></footer>
+</body>
+</html>
