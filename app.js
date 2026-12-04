@@ -157,6 +157,7 @@ function render({ submit = false } = {}) {
   setNotice('')
 
   if (invalid) {
+    document.dispatchEvent(new CustomEvent('fuvest-score', { detail: { mode, score: null } }))
     caption.textContent = both ? 'Informe seus acertos e a meta final.' :
       planning ? 'Preencha as notas e informe sua meta.' : 'Preencha suas notas para calcular.'
     return
@@ -168,12 +169,15 @@ function render({ submit = false } = {}) {
   if (essay === 0) blockers.push('zero na Redação')
   if (day === 0) blockers.push('zero no dia 2')
 
+  const score = planning ? null : scoreInCents(first, dayOne, day)
+  document.dispatchEvent(new CustomEvent('fuvest-score', { detail: { mode, score, eliminated: blockers.length > 0 } }))
+
   if (planning) {
     caption.textContent = blockers.length ? 'As notas informadas impedem a classificação.' :
       renderGoal(first, dayOne, day, target, shareForDayTwo)
   } else {
     if (blockers.length) title.textContent = 'Nota teórica'
-    value.textContent = fixed.format(scoreInCents(first, dayOne, day) / 100)
+    value.textContent = fixed.format(score / 100)
     caption.textContent = 'Média das três etapas convertida para a escala de 0 a 1.000.'
   }
   if (blockers.length) setNotice('Critério de eliminação pelo edital: ' + blockers.join(', ') + '.')

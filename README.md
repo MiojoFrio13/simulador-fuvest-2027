@@ -1,5 +1,8 @@
-# Simulador FUVEST 2027
+# Simulador FUVEST e ENEM-USP 2027
 
-Cópia local de 27 de novembro de 2026. Para rodar esta versão, abra `index.html` no navegador.
+[Abra o simulador hospedado](https://simulador-fuvest-2027.fragrantchord17.chatgpt.site/).
 
-[Abrir o site hospedado](https://simulador-fuvest-2027.fragrantchord17.chatgpt.site/)
+- **FUVEST** — cálculo da nota final, planejamento de metas e comparação com as chamadas de 2026, por curso e modalidade. O seletor respeita o limite de opções de cada carreira.
+- **ENEM-USP** — média ponderada por curso com os pesos de 2027 e comparação com as chamadas de 2026.
+
+Para usar a cópia local, abra `index.html` no navegador com os arquivos deste repositório na mesma pasta.

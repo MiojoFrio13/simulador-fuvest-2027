@@ -3,24 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5fb">
-  <meta name="description" content="Simule sua nota final da FUVEST 2027 ou planeje suas notas na 2ª fase.">
+  <meta name="theme-color" content="#e9e5dd">
+  <meta name="description" content="Calcule suas notas da FUVEST e do ENEM-USP 2027 e compare com as chamadas anteriores.">
   <title>Simulador FUVEST 2027</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script src="fuvest-calls.js" defer></script>
+  <script src="fuvest-careers.js" defer></script>
+  <script src="fuvest-comparison.js" defer></script>
+  <script src="enem-data.js" defer></script>
+  <script src="enem-rounds.js" defer></script>
+  <script src="enem-careers.js" defer></script>
+  <script src="enem.js" defer></script>
 </head>
 <body>
-  <header class="top">
-    <div class="wrap top-inner">
-      <span class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Simulador <strong>FUVEST</strong></span>
-      <a class="source" href="https://fuvest.br/arquivos/vestibular/fuvest2027-resolucao-DOE.pdf" target="_blank" rel="noopener">Edital oficial</a>
+  <header class="wrap site-header">
+    <div class="site-heading">
+      <h1>Simulador de notas 2027</h1>
+      <a class="source" id="official-source" href="https://fuvest.br/arquivos/vestibular/fuvest2027-resolucao-DOE.pdf" target="_blank" rel="noopener">Edital oficial</a>
     </div>
+    <nav class="calculator-nav" aria-label="Calculadoras">
+      <a href="#fuvest" aria-controls="fuvest-panel" aria-current="page">FUVEST</a>
+      <a href="#enem-usp" aria-controls="enem-usp-panel">ENEM-USP</a>
+    </nav>
   </header>
   <main class="wrap">
+    <div id="fuvest-panel">
     <section class="intro" aria-labelledby="title">
-      <span class="edition">VESTIBULAR USP 2027</span>
-      <h1 id="title">Calcule sua nota <em>FUVEST.</em></h1>
+      <h2 id="title">Calcule sua nota <em>FUVEST.</em></h2>
       <p>Insira os acertos e as notas do simulado para ver sua pontuação na escala oficial de 0 a 1.000.</p>
+    </section>
+    <section class="card fuvest-choices" aria-labelledby="fuvest-choices-title">
+      <div class="card-heading"><h2 id="fuvest-choices-title">Opções de curso da FUVEST</h2></div>
+      <p class="hint" id="fuvest-choices-hint">Selecione uma carreira para liberar até quatro opções de curso e turno em ordem de preferência.</p>
+      <div class="field fuvest-career-field">
+        <label for="fuvest-career">Carreira da FUVEST</label>
+        <select id="fuvest-career" aria-describedby="fuvest-choices-hint"><option value="">Selecione a carreira</option></select>
+      </div>
+      <div class="fuvest-choice-fields" id="fuvest-choice-fields">
+        <div class="field"><label for="fuvest-choice-1">1ª opção</label><select id="fuvest-choice-1" disabled></select></div>
+        <div class="field"><label for="fuvest-choice-2">2ª opção</label><select id="fuvest-choice-2" disabled></select></div>
+        <div class="field"><label for="fuvest-choice-3">3ª opção</label><select id="fuvest-choice-3" disabled></select></div>
+        <div class="field"><label for="fuvest-choice-4">4ª opção</label><select id="fuvest-choice-4" disabled></select></div>
+      </div>
     </section>
     <div class="workspace">
       <section class="card inputs" aria-labelledby="scores-title">
@@ -40,22 +65,22 @@
         <form id="scores" autocomplete="off" novalidate>
           <div class="phase">
             <h3><span class="dot one"></span>1ª fase</h3>
-            <div class="field"><label for="first">Acertos</label><div class="entry"><input id="first" name="first" inputmode="numeric" placeholder="Ex. 56" aria-describedby="first-max" required><span id="first-max">/ 80</span></div></div>
+            <div class="field"><label for="first">Acertos</label><div class="entry"><input id="first" inputmode="numeric" placeholder="Ex. 56" aria-describedby="first-max" required><span id="first-max">/ 80</span></div></div>
           </div>
           <div class="phase" id="one-phase">
             <h3><span class="dot two"></span>2ª fase · Dia 1</h3>
             <div class="pair">
-              <div class="field"><label for="port">Português</label><div class="entry"><input id="port" name="port" inputmode="decimal" placeholder="Ex. 34" aria-describedby="port-max" required><span id="port-max">/ 50</span></div></div>
-              <div class="field"><label for="essay">Redação</label><div class="entry"><input id="essay" name="essay" inputmode="decimal" placeholder="Ex. 31" aria-describedby="essay-max" required><span id="essay-max">/ 50</span></div></div>
+              <div class="field"><label for="port">Português</label><div class="entry"><input id="port" inputmode="decimal" placeholder="Ex. 34" aria-describedby="port-max" required><span id="port-max">/ 50</span></div></div>
+              <div class="field"><label for="essay">Redação</label><div class="entry"><input id="essay" inputmode="decimal" placeholder="Ex. 31" aria-describedby="essay-max" required><span id="essay-max">/ 50</span></div></div>
             </div>
           </div>
           <div class="phase last-phase" id="two-phase">
             <h3><span class="dot three"></span>2ª fase · Dia 2</h3>
-            <div class="field" id="day-field"><label for="day">Disciplinas específicas</label><div class="entry"><input id="day" name="day" inputmode="decimal" placeholder="Ex. 42" aria-describedby="day-max conversion" required><span id="day-max">/ 60</span></div>
+            <div class="field" id="day-field"><label for="day">Disciplinas específicas</label><div class="entry"><input id="day" inputmode="decimal" placeholder="Ex. 42" aria-describedby="day-max conversion" required><span id="day-max">/ 60</span></div>
             <p id="conversion" class="hint">Convertido automaticamente para a escala de 0 a 100.</p></div>
           </div>
           <div class="phase last-phase" id="goal-field" hidden>
-            <div class="field"><label for="target">Nota final desejada</label><div class="entry"><input id="target" name="target" inputmode="decimal" placeholder="Ex. 700" aria-describedby="target-max" required disabled><span id="target-max">/ 1.000</span></div></div>
+            <div class="field"><label for="target">Nota final desejada</label><div class="entry"><input id="target" inputmode="decimal" placeholder="Ex. 700" aria-describedby="target-max" required disabled><span id="target-max">/ 1.000</span></div></div>
           </div>
           <div class="priority" id="priority" hidden>
             <label for="share">Como distribuir a meta entre os dias?</label>
@@ -63,44 +88,217 @@
               <span class="priority-day priority-day-one">Dia 1 <strong id="share-one">50%</strong></span>
               <span class="priority-day priority-day-two">Dia 2 <strong id="share-two">50%</strong></span>
             </div>
-            <input type="range" id="share" name="share" min="0" max="100" step="1" value="50" aria-valuetext="Dia 1: 50%, Dia 2: 50%" aria-describedby="share-hint" disabled>
+            <input type="range" id="share" min="0" max="100" step="1" value="50" aria-valuetext="Dia 1: 50%, Dia 2: 50%" aria-describedby="share-hint" disabled>
             <p id="share-hint" class="hint">A barra divide os pontos que faltam na escala de 0 a 100. Se um dia atingir o limite, o outro cobre a diferença.</p>
           </div>
           <p id="error" class="error" role="alert" hidden></p>
           <div class="actions"><button id="calculate" class="primary" type="submit">Calcular nota final</button><button id="clear" class="clear" type="button">Limpar</button></div>
         </form>
       </section>
-      <section class="result" id="result" aria-labelledby="result-title">
-        <div class="result-top">
-          <h2 id="result-title">Nota final estimada</h2>
-          <div class="score" id="single-score"><strong id="value">—</strong><span id="maximum">/ 1.000</span></div>
-          <div class="dual-score" id="dual-score" hidden>
-            <div><span class="dual-label">Dia 1</span><div class="score"><strong id="value-one">—</strong><span>/ 100</span></div></div>
-            <div><span class="dual-label">Dia 2</span><div class="score"><strong id="value-two">—</strong><span>/ 60</span></div></div>
+      <div class="result-column">
+        <section class="result" id="result" aria-labelledby="result-title">
+          <div class="result-top">
+            <h2 id="result-title">Nota final estimada</h2>
+            <div class="score" id="single-score"><strong id="value">—</strong><span id="maximum">/ 1.000</span></div>
+            <div class="dual-score" id="dual-score" hidden>
+              <div><span class="dual-label">Dia 1</span><div class="score"><strong id="value-one">—</strong><span>/ 100</span></div></div>
+              <div><span class="dual-label">Dia 2</span><div class="score"><strong id="value-two">—</strong><span>/ 60</span></div></div>
+            </div>
+            <p id="caption">Preencha suas notas para calcular.</p>
           </div>
-          <p id="caption">Preencha suas notas para calcular.</p>
-        </div>
-        <div class="breakdown">
-          <h3>Notas na escala de 0 a 100</h3>
-          <div class="component"><span>1ª fase</span><b id="n-first">—</b><div class="track"><span id="bar-first"></span></div></div>
-          <div class="component"><span id="one-label">2ª fase · Dia 1</span><b id="n-one">—</b><div class="track"><span id="bar-one"></span></div></div>
-          <div class="component"><span id="day-label">2ª fase · Dia 2</span><b id="n-two">—</b><div class="track"><span id="bar-two"></span></div></div>
-        </div>
-        <p id="notice" class="notice" hidden></p>
-        <p id="announcement" class="sr-only" role="status"></p>
-      </section>
-    </div>
-    <details class="formula">
-      <summary>Como a nota é calculada?</summary>
-      <div class="details-body">
-        <p><strong>1ª fase</strong> = acertos × 100 ÷ 80</p>
-        <p><strong>Dia 1</strong> = Português + Redação</p>
-        <p><strong>Dia 2</strong> = nota do simulado × 100 ÷ 60</p>
-        <p><strong>Nota final</strong> = (1ª fase + dia 1 + dia 2) ÷ 3 × 10, com arredondamento a duas casas decimais.</p>
-        <p>O simulador segue os pesos das carreiras sem prova adicional de Competências Específicas, como Economia. A convocação para a 2ª fase depende da nota de corte da carreira e da modalidade.</p>
+          <div class="breakdown">
+            <h3>Notas na escala de 0 a 100</h3>
+            <div class="component"><span>1ª fase</span><b id="n-first">—</b><div class="track"><span id="bar-first"></span></div></div>
+            <div class="component"><span id="one-label">2ª fase · Dia 1</span><b id="n-one">—</b><div class="track"><span id="bar-one"></span></div></div>
+            <div class="component"><span id="day-label">2ª fase · Dia 2</span><b id="n-two">—</b><div class="track"><span id="bar-two"></span></div></div>
+          </div>
+          <p id="notice" class="notice" hidden></p>
+          <p id="announcement" class="sr-only" role="status"></p>
+        </section>
+        <details class="formula">
+          <summary>Como a nota é calculada?</summary>
+          <div class="details-body">
+            <p><strong>1ª fase</strong> = acertos × 100 ÷ 80</p>
+            <p><strong>Dia 1</strong> = Português + Redação</p>
+            <p><strong>Dia 2</strong> = nota do simulado × 100 ÷ 60</p>
+            <p><strong>Nota final</strong> = (1ª fase + dia 1 + dia 2) ÷ 3 × 10, com arredondamento a duas casas decimais.</p>
+            <p>O simulador segue os pesos das carreiras sem prova adicional de Competências Específicas, como Economia. A convocação para a 2ª fase depende da nota de corte da carreira e da modalidade.</p>
+          </div>
+        </details>
       </div>
-    </details>
+    </div>
+    <section class="card fuvest-comparison" aria-labelledby="fuvest-comparison-title">
+      <div class="card-heading"><h2 id="fuvest-comparison-title">Compare com as chamadas da FUVEST</h2></div>
+      <p class="hint">Compare sua nota final com as notas de 2026, na escala de 0 a 1.000. A comparação pressupõe a classificação para a 2ª fase. Como o número de questões da 1ª fase e a concorrência mudam entre as edições, use esses valores como referência.</p>
+      <div class="fuvest-score-source">
+        <div class="field">
+          <label for="fuvest-compare-source">Qual nota comparar?</label>
+          <select id="fuvest-compare-source">
+            <option value="calculated">Nota deste simulador</option>
+            <option value="manual">Digitar a nota final</option>
+          </select>
+        </div>
+        <div class="field" id="fuvest-manual-field" hidden>
+          <label for="fuvest-manual-score">Nota final (de 0 a 1.000)</label>
+          <div class="entry"><input id="fuvest-manual-score" inputmode="decimal" placeholder="Ex. 720,50" autocomplete="off"></div>
+        </div>
+        <p id="fuvest-compare-score" class="fuvest-compare-score" aria-live="polite">Preencha suas notas no modo Nota final para comparar.</p>
+      </div>
+      <div class="comparison-filters">
+        <div class="field">
+          <label for="fuvest-round">Chamada de referência</label>
+          <select id="fuvest-round"></select>
+        </div>
+        <div class="field">
+          <label for="fuvest-search">Buscar curso, carreira ou unidade</label>
+          <div class="entry"><input id="fuvest-search" type="search" placeholder="Ex. Economia, FEA, 502"></div>
+        </div>
+        <div class="field">
+          <label for="fuvest-modality">Modalidade de concorrência</label>
+          <select id="fuvest-modality">
+            <option value="AC">Ampla concorrência (AC)</option>
+            <option value="EP">Escola pública (EP)</option>
+            <option value="PPI">PPI de escola pública</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fuvest-filter">Resultado</label>
+          <select id="fuvest-filter">
+            <option value="all">Todos os cursos</option>
+            <option value="reached">Referência atingida</option>
+            <option value="below">Abaixo da referência</option>
+            <option value="unavailable">Sem dados para comparar</option>
+          </select>
+        </div>
+      </div>
+      <label class="fuvest-only-choices" id="fuvest-only-choices-field" hidden><input type="checkbox" id="fuvest-only-choices"> Comparar só minhas opções</label>
+      <p class="hint fuvest-count" id="fuvest-count" aria-live="polite"></p>
+      <div id="fuvest-comparison-table">
+        <table class="comparison-table">
+          <thead><tr><th scope="col">Curso</th><th scope="col">Sua nota</th><th scope="col" id="fuvest-cutoff-heading">Corte de 2026</th><th scope="col">Comparação</th></tr></thead>
+          <tbody id="fuvest-rows"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="fuvest-comparison-empty" hidden>Nenhum curso corresponde aos filtros.</p>
+      <p class="hint fuvest-reference-source"><a id="fuvest-round-source" href="https://www.fuvest.br/acervo-vestibular-2026/" target="_blank" rel="noopener noreferrer">Fonte oficial da chamada</a></p>
+    </section>
+    </div>
+
+    <div id="enem-usp-panel" hidden>
+      <section class="intro" aria-labelledby="enem-title">
+        <h2 id="enem-title">Calcule sua nota <em>ENEM-USP.</em></h2>
+        <p>Digite as cinco notas do ENEM para calcular a média ponderada de cada curso.</p>
+      </section>
+      <div class="workspace">
+        <section class="card inputs" aria-labelledby="enem-scores-title">
+          <div class="card-heading">
+            <h2 id="enem-scores-title">Suas notas</h2>
+            <button type="button" class="clear" id="enem-clear">Limpar</button>
+          </div>
+          <div class="enem-fields">
+            <div class="field"><label for="enem-red">Redação</label><div class="entry"><input id="enem-red" inputmode="decimal" placeholder="Ex. 800" autocomplete="off"></div></div>
+            <div class="field"><label for="enem-cn">Ciências da Natureza</label><div class="entry"><input id="enem-cn" inputmode="decimal" placeholder="Ex. 710,5" autocomplete="off"></div></div>
+            <div class="field"><label for="enem-ch">Ciências Humanas</label><div class="entry"><input id="enem-ch" inputmode="decimal" placeholder="Ex. 680" autocomplete="off"></div></div>
+            <div class="field"><label for="enem-lc">Linguagens</label><div class="entry"><input id="enem-lc" inputmode="decimal" placeholder="Ex. 690" autocomplete="off"></div></div>
+            <div class="field"><label for="enem-mt">Matemática</label><div class="entry"><input id="enem-mt" inputmode="decimal" placeholder="Ex. 840" autocomplete="off"></div></div>
+          </div>
+          <p class="error enem-input-error" id="enem-error" role="alert" hidden>Informe notas de 0 a 1.000, com até duas casas decimais.</p>
+          <div class="field enem-course-field">
+            <label for="enem-course">Curso em destaque</label>
+            <select id="enem-course"></select>
+          </div>
+        </section>
+        <section class="result" aria-labelledby="enem-result-title" id="enem-result">
+          <div class="result-top">
+            <h2 id="enem-result-title">Sua média ponderada</h2>
+            <div class="score"><strong id="enem-score">—</strong><span>/ 1.000</span></div>
+            <p id="enem-summary" aria-live="polite">Preencha as cinco notas para calcular.</p>
+            <p class="enem-reference" id="enem-reference"></p>
+          </div>
+          <div class="breakdown">
+            <h3>Pesos e mínimas do edital de 2027</h3>
+            <dl class="enem-weights" id="enem-weights"></dl>
+            <p class="enem-result-note" id="enem-minimum"></p>
+            <p class="notice" id="enem-minimums-alert" hidden></p>
+          </div>
+        </section>
+      </div>
+      <section class="card enem-choices" aria-labelledby="enem-choices-title">
+        <div class="card-heading"><h2 id="enem-choices-title">Opções de curso</h2></div>
+        <p class="hint" id="enem-choice-hint">Escolha uma carreira da FUVEST e até três opções de curso e turno dentro dela, em ordem de preferência.</p>
+        <div class="enem-choice-scope">
+          <div class="field">
+            <label for="enem-choice-mode">Como você vai escolher?</label>
+            <select id="enem-choice-mode">
+              <option value="career">Mesmas opções da FUVEST</option>
+              <option value="area">Posso escolher uma área no ENEM-USP</option>
+            </select>
+          </div>
+          <div class="field" id="enem-career-field">
+            <label for="enem-career">Carreira da FUVEST</label>
+            <select id="enem-career"><option value="">Selecione a carreira</option></select>
+          </div>
+          <div class="field" id="enem-area-field" hidden>
+            <label for="enem-area">Área do conhecimento</label>
+            <select id="enem-area">
+              <option value="">Selecione uma área</option>
+              <option value="H">Ciências Humanas e Sociais</option>
+              <option value="E">Ciências Exatas e Tecnológicas</option>
+              <option value="B">Ciências Biológicas e da Vida</option>
+            </select>
+          </div>
+        </div>
+        <div class="enem-choice-fields">
+          <div class="field"><label for="enem-choice-1">1ª opção</label><select id="enem-choice-1" disabled><option value="">Selecione um curso</option></select></div>
+          <div class="field"><label for="enem-choice-2">2ª opção</label><select id="enem-choice-2" disabled><option value="">Opcional</option></select></div>
+          <div class="field"><label for="enem-choice-3">3ª opção</label><select id="enem-choice-3" disabled><option value="">Opcional</option></select></div>
+        </div>
+        <details class="enem-choice-rules">
+          <summary>Se você também se inscreveu na FUVEST 2027</summary>
+          <p>O ENEM-USP exige os mesmos cursos e a mesma ordem de preferência da FUVEST. Você pode escolher outra área ou outros cursos se não foi convocado para a 2ª fase da FUVEST ou se os cursos escolhidos não oferecem vagas no ENEM-USP. Essa regra está no Art. 7º da resolução. <a href="https://fuvest.br/arquivos/vestibular/fuvest2027-guia-carreiras.pdf" target="_blank" rel="noopener noreferrer">Guia de Carreiras da FUVEST</a>.</p>
+        </details>
+      </section>
+      <section class="card enem-comparison" aria-labelledby="enem-comparison-title">
+        <div class="card-heading"><h2 id="enem-comparison-title">Compare com as chamadas</h2></div>
+        <p class="hint">Use o seletor para comparar com a nota mínima publicada pela FUVEST para cada chamada, curso e modalidade em 2026. O resultado de 2027 está previsto para 26/01/2027. Os pesos podem mudar entre edições. A diferença em pontos serve como referência histórica.</p>
+        <div class="comparison-filters">
+          <div class="field">
+            <label for="enem-round">Chamada de referência</label>
+            <select id="enem-round">
+              <option value="regular-1">1ª chamada regular</option>
+              <option value="regular-2">2ª chamada regular</option>
+              <option value="regular-3">3ª chamada regular</option>
+              <option value="wait-1">1ª chamada da lista de espera</option>
+            </select>
+          </div>
+          <div class="field"><label for="enem-search">Buscar curso, unidade ou campus</label><div class="entry"><input type="search" id="enem-search" placeholder="Ex. Economia, FEA, Arquitetura"></div></div>
+          <div class="field"><label for="enem-modality">Modalidade de concorrência</label><select id="enem-modality"></select></div>
+          <div class="field"><label for="enem-filter">Resultado</label>
+            <select id="enem-filter">
+              <option value="all">Todos os cursos</option>
+              <option value="reached">Referência atingida</option>
+              <option value="below">Abaixo da referência</option>
+              <option value="minimum">Abaixo das mínimas</option>
+              <option value="unavailable">Sem dados para comparar</option>
+            </select>
+          </div>
+        </div>
+        <label class="enem-only-choices" id="enem-only-choices-field" hidden><input type="checkbox" id="enem-only-choices"> Comparar só minhas opções</label>
+        <p class="hint" id="enem-count" aria-live="polite"></p>
+        <div class="enem-table-wrap">
+          <table class="comparison-table">
+            <thead><tr><th scope="col">Curso</th><th scope="col">Sua média</th><th scope="col" id="enem-cutoff-heading">1ª chamada regular · 2026</th><th scope="col">Comparação</th></tr></thead>
+            <tbody id="enem-rows"></tbody>
+          </table>
+        </div>
+        <p class="hint" id="enem-empty" hidden>Nenhum curso corresponde aos filtros.</p>
+      </section>
+      <footer class="footer">
+        <a href="https://www.fuvest.br/wp-content/uploads/enem2027-resolucao.pdf" target="_blank" rel="noopener noreferrer">Resolução CoG nº 9.083/2026 · ENEM-USP 2027</a>
+        <a id="enem-round-source" href="https://www.fuvest.br/wp-content/uploads/enem_usp_2026_notas_minimas_classificacao_aprovado_chamada_1.pdf" target="_blank" rel="noopener noreferrer">Notas oficiais da chamada</a>
+      </footer>
+    </div>
   </main>
-  <footer class="wrap footer"><span>Simulador independente · FUVEST 2027</span><a href="https://fuvest.br/arquivos/vestibular/fuvest2027-resolucao-DOE.pdf" target="_blank" rel="noopener">Fonte do cálculo · Arts. 11 a 15</a></footer>
+  <footer id="fuvest-footer" class="wrap footer"><span>Simulador independente · FUVEST 2027</span><a href="https://fuvest.br/arquivos/vestibular/fuvest2027-resolucao-DOE.pdf" target="_blank" rel="noopener">Fonte do cálculo · Arts. 11 a 15</a></footer>
 </body>
 </html>
